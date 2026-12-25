@@ -1,0 +1,13 @@
+{
+  "name": "Jason's Super Duper Game Emporium",
+  "short_name": "Emporium",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10161f",
+  "theme_color": "#10161f",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

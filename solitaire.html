@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Emporium">
+<meta name="theme-color" content="#10161f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Solitaire</title>
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="table.css?v=1">
+</head>
+<body class="table solo">
+<div id="scene" aria-hidden="true"></div>
+<header>
+  <div class="title"><span>Solitaire</span><small id="sub"></small></div>
+  <div class="chips">
+    <div class="chip"><b id="time">0:00</b><span>time</span></div>
+    <div class="chip"><b id="count">0</b><span>moves</span></div>
+    <div class="chip"><b id="up">0</b><span>home</span></div>
+  </div>
+</header>
+<main id="felt"></main>
+<nav class="five">
+  <a class="round" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6.500 10v9.500h11V10"/></svg></a>
+  <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12"/></svg></button>
+  <button id="hint" aria-label="Hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c.7.6 1 1.2 1 2h4c0-.8.3-1.4 1-2a6 6 0 0 0-3-11z"/></svg></button>
+  <button id="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.500v5M8 14.500v5"/></svg></button>
+  <button id="menu" aria-label="Stats"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg></button>
+</nav>
+<div id="toast" role="status"></div>
+<div id="sheet" hidden><div class="panel" id="panel"></div></div>
+<script src="engine.js?v=1"></script>
+<script src="scenes.js?v=1"></script>
+<script src="cards.js?v=1"></script>
+<script src="klondike.js?v=1"></script>
+<script src="faces.js?v=1"></script>
+<script src="kit.js?v=1"></script>
+<script src="solitaire.js?v=1"></script>
+</body>
+</html>
