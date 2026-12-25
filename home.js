@@ -19,6 +19,8 @@
       Kit.$('about-solitaire').textContent = `${sum('won')} won of ${sum('played')} played`;
     }
   }
+  // The poster stays put: a swipe must not drag or bounce it.
+  document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
   draw();
   // Coming back with the Back button shows the page as it was, so refresh it.
   window.addEventListener('pageshow', e => { if (e.persisted) draw(); });
