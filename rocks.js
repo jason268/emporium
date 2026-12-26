@@ -5,6 +5,10 @@
   const KEY = 'emporium-rocks-v1';
   const save = Kit.load(KEY) || { seen: false, days: {} };
   const keep = () => Kit.store(KEY, save);
+  // One-time replay of 2026-12-25, asked for by the owner. It does nothing after that day.
+  if (save.replayed !== '2026-12-25' && new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()) === '2026-12-25') {
+    delete save.days['2026-12-25']; save.replayed = '2026-12-25'; keep();
+  }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------- Scoring, exactly as the original game ----------
