@@ -241,3 +241,12 @@ nav.five { grid-template-columns: repeat(5, 1fr); gap: 4px; }
 nav.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-height: 700px) { nav a.round { width: 54px; height: 54px; } }
 
+
+/* Opened from the Home Screen: use the whole screen, with no white strip at the bottom. */
+html { background: #10161f; }
+html:has(body.home) { background: #c79d5c; }
+@media (display-mode: standalone) {
+  html { min-height: 100vh; }
+  body { height: 100vh; }
+  body.home { bottom: auto; height: 100vh; }
+}

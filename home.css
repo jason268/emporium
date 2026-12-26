@@ -66,3 +66,13 @@ body.home { position: fixed; inset: 0; height: auto; overflow: hidden; overscrol
   .game small { font-size: 3dvh; }
 }
 @media (orientation: portrait) and (max-height: 620px) { .game i { display: none; } #title { max-height: 40dvh; } }
+
+/* The header art fills the frame from side to side. */
+#head { flex: 1 1 0; min-height: 0; max-height: 46dvh; margin: 0 -4px; overflow: hidden; }
+#head #title { display: block; width: 100%; height: 100%; max-height: none; overflow: visible; }
+/* Stars and words on one line, level with each other. */
+.foot p + p { align-items: center; line-height: 1; }
+.foot p + p span { display: flex; align-items: center; }
+.foot span + span::before { line-height: 1; font-size: 13px; }
+@media (orientation: portrait) and (max-height: 760px) { #head { max-height: 40dvh; } }
+@media (orientation: landscape) and (max-height: 560px) { #head { grid-column: 1; grid-row: 1; max-height: 100%; height: 100%; margin: 0; } }
