@@ -7,7 +7,7 @@
   const TITLE = spades ? 'Spades' : euchre ? 'Euchre' : 'Hearts';
   const G = window[TITLE];
   const STORE = 'emporium-' + document.body.dataset.game + '-v1';
-  const NAMES = ['You', 'Left', hearts ? 'Across' : 'Partner', 'Right'];
+  const NAMES = ['You', 'Madame Zuzu', 'Professor Pickles', 'Lucky Lulu']; // left, top, right
   const LEVELS = ['', 'Easy', 'Medium', 'Hard'];
   const PACE = { slow: 1000, normal: 650, fast: 320 };
 
@@ -146,7 +146,8 @@
     const el = $('seat' + p), active = g.turn === p && !['trickdone', 'handdone', 'over'].includes(g.phase);
     el.classList.toggle('active', active);
     const backs = p && !(euchre && g.maker !== null && G.sitting(g, p)) ? `<div class="backs">${'<i></i>'.repeat(g.hands[p].length)}</div>` : '';
-    el.innerHTML = `<div class="who">${NAMES[p]}${g.dealer === p ? '<em title="dealer">D</em>' : ''}</div><small>${badge(g, p) || '&nbsp;'}</small>${backs}`;
+    const deals = g.dealer === p, partner = p === 2 && !hearts ? '<span class="mate">your partner</span>' : '';
+    el.innerHTML = `${euchre && deals ? '<strong class="deals">DEALER</strong>' : ''}<div class="who">${NAMES[p]}${!euchre && spades && deals ? '<em title="dealer">D</em>' : ''}</div>${partner}<small>${badge(g, p) || '&nbsp;'}</small>${backs}`;
   }
 
   const TO = { 1: 'to the left', 2: 'across', 3: 'to the right' };
@@ -155,7 +156,7 @@
     if (g.phase === 'pass') return humanTurn(g) ? `Choose 3 cards to pass ${TO[g.passBy]}` : 'Others are choosing';
     if (g.phase === 'blind') return 'You are far behind. Bid blind nil for double points?';
     if (g.phase === 'bid') return humanTurn(g) ? 'How many tricks will you take?' : `${NAMES[g.turn]} is bidding`;
-    if (g.phase === 'order') return humanTurn(g) ? (g.dealer === 0 ? 'Pick it up?' : `Order it up to ${g.dealer % 2 ? 'the dealer' : 'your partner'}?`) : `${NAMES[g.turn]} is deciding`;
+    if (g.phase === 'order') return humanTurn(g) ? (g.dealer === 0 ? 'Pick it up?' : `Order it up to ${NAMES[g.dealer]}?`) : `${NAMES[g.turn]} is deciding`;
     if (g.phase === 'call') return humanTurn(g) ? (G.mustCall(g) ? 'Stick the dealer: name trump' : 'Name trump, or pass') : `${NAMES[g.turn]} is deciding`;
     if (g.phase === 'discard') return humanTurn(g) ? 'Tap a card to discard' : 'Dealer is discarding';
     if (g.phase === 'trickdone') return g.turn === 0 ? 'You take it' : `${NAMES[g.turn]} takes it`;
@@ -191,7 +192,7 @@
       row.className = 'row';
       part.forEach(c => {
         const el = document.createElement('div');
-        el.className = 'card' + (mine && !legal.has(c) ? ' no' : '') + (mine && legal.has(c) ? ' yes' : '') + (passing && chosen.includes(c) ? ' picked' : '');
+        el.className = 'card' + (mine && !legal.has(c) ? ' no' : '') + (mine && legal.has(c) ? ' yes' : '') + (passing && chosen.includes(c) ? ' picked' : '') + (euchre && g.trump && G.suitOf(c, g.trump) === g.trump ? ' trump' : '');
         el.setAttribute('role', 'button');
         el.setAttribute('aria-label', label(c));
         el.innerHTML = face(c);
@@ -231,8 +232,12 @@
     $('them').textContent = hearts ? Math.min(...g.scores.slice(1)) : g.scores[1];
     if (spades) $('extra').textContent = g.bagCount[0];
     else if (hearts) $('extra').textContent = g.taken[0];
-    else $('extra').innerHTML = g.trump ? pip(g.trump) : '-';
-    [0, 1, 2, 3].forEach(p => renderSeat(g, p));
+        [0, 1, 2, 3].forEach(p => renderSeat(g, p));
+    if (euchre) {
+      $('trump').innerHTML = `<span>TRUMP</span>${g.trump ? `<i>${pip(g.trump)}</i><b>${SUIT_NAME[g.trump]}</b>` : '<i>?</i><b>not yet</b>'}`;
+      $('trump').classList.toggle('set', !!g.trump);
+      $('dealer').innerHTML = `<span>DEALER</span><b>${g.dealer === 0 ? 'You' : NAMES[g.dealer]}</b>`;
+    }
     // Only the newest card slides in; the others are already down.
     const fresh = g.trick.length > shown;
     shown = g.trick.length;

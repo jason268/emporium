@@ -98,3 +98,21 @@ a.btn { display: flex; align-items: center; justify-content: center; min-height:
 #felt .card .corner { flex-direction: row; gap: 1px; top: 2px; left: 3px; }
 #felt .card .corner b { font-size: calc(var(--cw) * .38); }
 #felt .card .crown { top: auto; bottom: 8%; left: 8%; right: auto; }
+
+/* Euchre: who deals and what is trump, in big letters. */
+body[data-game="euchre"] #table { grid-template-areas: "trump top dealer" "left mid right" "me me me"; }
+.sign { justify-self: center; align-self: start; width: 74px; text-align: center; border-radius: 12px; padding: 3px 2px 5px;
+  background: #fbf0cf; color: #3b1f14; border: 3px solid #b3261e; box-shadow: 0 3px 8px #000a; }
+.sign span { display: block; font-size: 10px; font-weight: 900; letter-spacing: .12em; color: #b3261e; }
+.sign b { display: block; font-size: 13px; line-height: 1.15; text-transform: capitalize; }
+#trump { grid-area: trump; }
+#trump i { display: block; font-style: normal; font-size: 36px; line-height: 1.1; font-weight: 900; }
+#trump .pip { width: 36px; height: 36px; }
+#trump.set { animation: called .5s ease-out; }
+@keyframes called { from { transform: scale(1.35); } }
+#dealer { grid-area: dealer; }
+.seat .deals { display: block; font-size: 10px; letter-spacing: .1em; background: #f0c24a; color: #3b1f14; border-radius: 6px; padding: 0 5px; margin-bottom: 2px; }
+.seat .who { white-space: normal; line-height: 1.15; }
+.seat .mate { display: block; font-size: 10px; opacity: .7; }
+#seat1, #seat3 { width: 76px; }
+#hand .card.trump { box-shadow: 0 0 0 3px #f0c24a, 1px 3px 7px #000a; }
