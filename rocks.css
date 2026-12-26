@@ -48,3 +48,6 @@ body[data-game="rocks"] nav { grid-template-columns: repeat(3, 1fr); }
 body[data-game="rocks"] .title span { font-size: 19px; white-space: nowrap; }
 body[data-game="rocks"] .title { flex: none; max-width: none; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; margin-top: 8px; }
+#stage.asking .card { margin-top: 0; }
+#stage.asking .sure { margin: 10px 0; }
+#stage.asking #track { height: clamp(110px, 18dvh, 170px); }

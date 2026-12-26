@@ -43,7 +43,16 @@
     // If the day's questions were replaced, the old answers no longer belong to them.
     if (set && round.answers.some((a, i) => !set[i] || a.id !== set[i].id)) round = { answers: [], done: false, score: 0 };
   }
-  const scene = i => Kit.scene('rocks', Math.max(0, number(day)) * 5 + i + 1);
+  // Each question has its own picture about its subject; anything without one gets an ordinary place.
+  function scene(i) {
+    const n = Math.max(0, number(day)) * 5 + i;
+    const theme = Kit.scene('rocks', n + 1);
+    const view = set && window.RockScenes.draw(n, window.Engine.rng('rocks' + n));
+    if (!view) return theme;
+    $('scene').innerHTML = view.svg;
+    document.documentElement.style.setProperty('--hue', view.hue);
+    return view.name;
+  }
   function header() {
     $('score').textContent = round.answers.reduce((n, a) => n + a.points, 0);
     $('streak').textContent = streak(day);
@@ -52,6 +61,8 @@
     $('stage').innerHTML = html; $('stage').scrollTop = 0;
     $('sub').textContent = place;
     header();
+    // While a question is up, the card sits high so the picture under it can be seen.
+    $('stage').classList.toggle('asking', !!$('q'));
     $('stage').querySelectorAll('button').forEach(Kit.ticker);
   }
   const dots = now => `<div class="dots">${[0, 1, 2, 3, 4].map(i => {
