@@ -1,9 +1,9 @@
 // Lets the games open with no signal. Always checks for the newest copy first.
 // When a game changes, raise the number here and in the .html files together.
-const V = '5';
+const V = '6';
 const CACHE = 'emporium-v' + V;
-const versioned = ['style.css', 'home.css', 'table.css', 'engine.js', 'scenes.js', 'cards.js', 'faces.js', 'spades.js', 'euchre.js', 'hearts.js', 'klondike.js', 'solitaire.js', 'kit.js', 'table.js', 'home.js', 'mahjong.js'];
-const FILES = ['./', 'index.html', 'mahjong.html', 'spades.html', 'euchre.html', 'hearts.html', 'solitaire.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png']
+const versioned = ['style.css', 'home.css', 'table.css', 'engine.js', 'scenes.js', 'cards.js', 'faces.js', 'spades.js', 'euchre.js', 'hearts.js', 'klondike.js', 'solitaire.js', 'kit.js', 'table.js', 'home.js', 'mahjong.js', 'rocks.css', 'rocks-data.js', 'rocks.js'];
+const FILES = ['./', 'index.html', 'mahjong.html', 'spades.html', 'euchre.html', 'hearts.html', 'solitaire.html', 'rocks.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png']
   .concat(versioned.map(f => f + '?v=' + V));
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE)
   .then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))

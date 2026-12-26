@@ -250,3 +250,5 @@ html:has(body.home) { background: #c79d5c; }
   body { height: 100vh; }
   body.home { bottom: auto; height: 100vh; }
 }
+/* The page color sits on <html>, so <body> must stay clear or it covers the scenery behind the games. */
+body:not(.home) { background: transparent; }

@@ -76,3 +76,25 @@ body.home { position: fixed; inset: 0; height: auto; overflow: hidden; overscrol
 .foot span + span::before { line-height: 1; font-size: 13px; }
 @media (orientation: portrait) and (max-height: 760px) { #head { max-height: 40dvh; } }
 @media (orientation: landscape) and (max-height: 560px) { #head { grid-column: 1; grid-row: 1; max-height: 100%; height: 100%; margin: 0; } }
+
+/* The header moves: a turning wheel and balloons in a light breeze. */
+.wheel { transform-origin: 72px 72px; animation: turn 24s linear infinite; }
+.seatcar { animation: turn 24s linear infinite reverse; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.balloon { transform-origin: 332px 116px; animation: breeze 4.200s ease-in-out infinite alternate; }
+.balloon.b2 { animation-duration: 3.500s; animation-delay: -1.100s; }
+.balloon.b3 { animation-duration: 4.800s; animation-delay: -2.600s; }
+.balloon.b4 { animation-duration: 3.900s; animation-delay: -.500s; }
+.balloon.b5 { animation-duration: 3.100s; animation-delay: -1.900s; }
+@keyframes breeze { from { transform: rotate(-3deg); } to { transform: rotate(9deg) translate(1px, 1px); } }
+@media (prefers-reduced-motion: reduce) { .wheel, .seatcar, .balloon { animation: none; } }
+
+/* Six games on one screen. */
+.game.slate { --fill: #3f4652; }
+#bill { gap: min(7px, .8dvh); }
+.game { height: clamp(38px, 7.6dvh, 68px); }
+.medal { width: min(52px, 5.8dvh); height: min(52px, 5.8dvh); }
+.game b { font-size: clamp(16px, 3dvh, 25px); white-space: nowrap; }
+.game i { font-size: clamp(9px, 1.35dvh, 12px); }
+@media (orientation: portrait) and (max-height: 700px) { .game i { display: none; } .foot .boast { display: none; } }
+@media (orientation: landscape) and (max-height: 560px) { .game { height: 13dvh; } .medal { width: 10dvh; height: 10dvh; } .game b { font-size: 5.200dvh; } }

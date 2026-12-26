@@ -1,0 +1,50 @@
+/* Box of Rocks: a question card over a different place for every question. */
+#stage { overflow-y: auto; overscroll-behavior: contain; padding: 6px 14px 14px; display: flex; flex-direction: column; }
+.card { width: 100%; max-width: 440px; margin: auto; flex: none; background: #121a26e8; border: 1px solid #ffffff2b; border-radius: 22px; padding: 16px; box-shadow: 0 8px 24px #0008; }
+.center { text-align: center; }
+.kicker { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.statement { font-size: 22px; font-weight: 700; line-height: 1.3; margin: 10px 0 2px; }
+.swipe { touch-action: pan-y; }
+.dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.dots i { width: 26px; height: 6px; border-radius: 3px; background: #ffffff2e; }
+.dots i.now { background: #fff; }
+.dots i.yes { background: #5fdca0; }
+.dots i.no { background: #ff7a6b; }
+
+/* Confidence: a tall track to drag, with big buttons either side. */
+.sure { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0; }
+.sure .pct { font-size: 46px; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 112px; text-align: center; }
+.sure .pct small { display: block; font-size: 12px; font-weight: 700; opacity: .65; letter-spacing: .08em; }
+#track { position: relative; width: 74px; height: clamp(120px, 24dvh, 210px); border-radius: 18px; background: #ffffff14; border: 2px solid #ffffff33; touch-action: none; cursor: ns-resize; overflow: hidden; }
+#track i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); opacity: .8; }
+.steps { display: flex; flex-direction: column; gap: 10px; }
+.steps button, .answer button, .go, .small { font: inherit; font-weight: 800; color: inherit; border: 2px solid #ffffff40; background: #ffffff14; border-radius: 16px; cursor: pointer; position: relative; }
+.steps button { width: 56px; height: 56px; font-size: 30px; }
+.answer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.answer button { height: 64px; font-size: 21px; letter-spacing: .06em; }
+.answer .f { background: #b3364a; border-color: #ff8f8f; }
+.answer .t { background: #1f8a63; border-color: #8ff0c0; }
+.go { display: block; width: 100%; height: 56px; font-size: 18px; margin-top: 14px; background: var(--accent); border-color: transparent; color: #08121c; }
+.start { width: 164px; height: 164px; border-radius: 50%; font-size: 30px; margin: 16px auto; }
+.small { padding: 8px 14px; font-size: 13px; margin-top: 12px; }
+
+.result { display: flex; justify-content: space-between; align-items: flex-end; margin: 12px 0 4px; }
+.result b { font-size: 38px; line-height: 1; }
+.result b.yes, .row .yes { color: #5fdca0; }
+.result b.no, .row .no { color: #ff7a6b; }
+.result strong { font-size: 30px; }
+.card h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; margin: 16px 0 6px; }
+.card a { color: var(--accent); overflow-wrap: anywhere; }
+.card details { margin-top: 10px; }
+.card summary { font-weight: 800; cursor: pointer; padding: 6px 0; }
+.row { display: flex; gap: 10px; align-items: baseline; }
+.row span { flex: 1; }
+.total { font-size: 76px; font-weight: 900; line-height: 1; margin: 10px 0 2px; }
+.bar { display: grid; grid-template-columns: 38px 1fr 92px; gap: 8px; align-items: center; margin: 6px 0; font-size: 12px; }
+.bar div { height: 12px; border-radius: 6px; background: #ffffff1c; position: relative; }
+.bar div i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 6px; background: var(--accent); }
+.bar div u { position: absolute; top: -3px; bottom: -3px; width: 3px; background: #fff; }
+body[data-game="rocks"] nav { grid-template-columns: repeat(3, 1fr); }
+body[data-game="rocks"] .title span { font-size: 19px; white-space: nowrap; }
+body[data-game="rocks"] .title { flex: none; max-width: none; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; margin-top: 8px; }

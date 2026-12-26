@@ -18,7 +18,11 @@
       const sum = key => Object.values(solo.stats.modes).reduce((n, x) => n + x[key], 0);
       Kit.$('about-solitaire').textContent = `${sum('won')} won of ${sum('played')} played`;
     }
+    const rocks = Kit.load('emporium-rocks-v1');
+    const played = rocks ? Object.values(rocks.days).filter(d => d.done) : [];
+    if (played.length) Kit.$('about-rocks').textContent = `${played.length} played · average ${Math.round(played.reduce((n, d) => n + d.score, 0) / played.length)}`;
   }
+  if (Kit.still.matches) document.querySelectorAll('#title animate').forEach(a => a.remove());
   // The poster stays put: a swipe must not drag or bounce it.
   document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
   draw();

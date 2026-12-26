@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Emporium">
+<meta name="theme-color" content="#10161f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Box of Rocks</title>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="rocks.css?v=6">
+</head>
+<body data-game="rocks">
+<div id="scene" aria-hidden="true"></div>
+<header>
+  <div class="title"><span>Box of Rocks</span><small id="sub"></small></div>
+  <div class="chips">
+    <div class="chip"><b id="score">0</b><span>today</span></div>
+    <div class="chip"><b id="streak">0</b><span>streak</span></div>
+  </div>
+</header>
+<main id="stage"></main>
+<nav>
+  <a class="round" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6.500 10v9.500h11V10"/></svg></a>
+  <button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18.500v.5"/></svg></button>
+  <button id="menu" aria-label="Stats"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg></button>
+</nav>
+<div id="toast" role="status"></div>
+<div id="sheet" hidden><div class="panel" id="panel"></div></div>
+<script src="engine.js?v=6"></script>
+<script src="scenes.js?v=6"></script>
+<script src="kit.js?v=6"></script>
+<script src="rocks-data.js?v=6"></script>
+<script src="rocks.js?v=6"></script>
+</body>
+</html>
